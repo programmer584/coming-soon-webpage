@@ -1,11 +1,15 @@
-# Use a lightweight Nginx image based on Alpine
-FROM nginx:alpine
+# Use a base Alpine image
+FROM alpine:latest
 
-# Install necessary packages:
+# Install Nginx and necessary packages from Alpine's repositories
 # gettext: for 'envsubst'
 # curl, tar: for downloading GeoIP database
-# nginx-module-geoip2: Nginx GeoIP2 module
-RUN apk add --no-cache gettext curl tar nginx-module-geoip2
+RUN apk update && apk add --no-cache \
+    gettext \
+    curl \
+    tar \
+    nginx \
+    nginx-mod-http-geoip2
 
 # Environment variables for configuration (with defaults)
 ENV PAGE_TITLE="Coming Soon!" \
@@ -34,11 +38,17 @@ COPY nginx.conf.template /app_templates/nginx.conf.template
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
+# Create necessary directories for Nginx
+RUN mkdir -p /run/nginx /var/log/nginx \
+    && chown -R nginx:nginx /run/nginx /var/log/nginx \
+    && mkdir -p /usr/share/nginx/html # For your web content
+    # /usr/share/GeoIP will be created by entrypoint
+
 # Expose port 80
 EXPOSE 80
 
 # Entrypoint script will handle variable substitution and start Nginx
 ENTRYPOINT ["/entrypoint.sh"]
 
-# Default command for Nginx
+# Default command for Nginx (Alpine Nginx typically runs in foreground by default)
 CMD ["nginx", "-g", "daemon off;"]
