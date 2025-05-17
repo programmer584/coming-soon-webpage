@@ -31,9 +31,6 @@ ENV PAGE_TITLE="Coming Soon!" \
 # Copy HTML/CSS/JS template files
 COPY ./src/ /app_templates/
 
-# Copy Nginx configuration template
-COPY nginx.conf.template /app_templates/nginx.conf.template
-
 # Copy the entrypoint script and make it executable
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
