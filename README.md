@@ -1,73 +1,84 @@
 # 🚀 Coming Soon Docker Page 🚀
 
-A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Docker container. Easily configurable with environment variables. Includes optional country-based IP restriction and countdown timer.
+A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Docker container. Easily configurable with environment variables, includes optional country-based IP restriction, and a countdown timer. ✨
 
 ## ✨ Features
-*   Modern look & feel with predefined light and dark themes using Google Fonts (Roboto)
-*   Fully responsive
-*   Customizable texts (title, headings, contact) via environment variables
-*   Optional: countdown timer (set `LAUNCH_DATE`)
-*   Optional: Hide contact email section
-*   Optional: Restrict access to IPs from a specific country using MaxMind GeoLite2
-*   Served by a lightweight Nginx server
-*   Easy to deploy on your homelab!
+
+*   🎨 **Modern Design:** Predefined light and dark themes using Google Fonts (Roboto).
+*   📱 **Fully Responsive:** Looks great on desktops, tablets, and mobile devices.
+*   ✏️ **Customizable Texts:** Easily change the page title, main heading, sub-heading, contact email, and footer text via environment variables.
+*   ⏱️ **Optional Countdown Timer:** Set a `LAUNCH_DATE` to display a countdown to your launch.
+*   🤫 **Optional Contact Section:** Choose to show or hide the contact email section.
+*   🌍 **Optional GeoIP Restriction:** Restrict access to IPs from a specific country using MaxMind GeoLite2 (requires free MaxMind account).
+*   ⚙️ **Lightweight Nginx Server:** Served efficiently by Nginx.
+*   📦 **Dockerized:** Packaged as a Docker container for easy and consistent deployment.
 
 ## 📸 Screenshots
 
 Below, you can see how the page looks in light mode on a mobile device and in dark mode on a desktop.
 
-| Light Mode (Mobile) | Dark Mode (Desktop) |
-| :-----------------: | :-----------------: |
+| Light Mode (Mobile)                                                                 | Dark Mode (Desktop)                                                                   |
+| :----------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: |
 | ![Light Mode on Mobile](./docs/screenshots/light_mode_mobile.png?raw=true "Light Mode on Mobile") | ![Dark Mode on Desktop](./docs/screenshots/dark_mode_desktop.png?raw=true "Dark Mode on Desktop") |
 
+## ⚙️ Configuration
+
+The container is configured using environment variables:
+
+| Variable                   | Description                                                                                           | Default Value                       |
+|----------------------------|-------------------------------------------------------------------------------------------------------|-------------------------------------|
+| `PAGE_TITLE`               | Browser tab title.                                                                                    | `"Coming Soon!"`                    |
+| `MAIN_HEADING`             | Main headline on the page.                                                                            | `"🚀 My website is launching soon! 🚀"` |
+| `SUB_HEADING`              | Paragraph below the main headline.                                                                    | `"We're working hard to build something amazing for you. Stay tuned!"` |
+| `CONTACT_EMAIL`            | Contact email address.                                                                                | `"info@yourdomain.com"`             |
+| `SHOW_CONTACT_EMAIL`       | Set to `"false"` to hide the contact email section.                                                   | `"true"`                            |
+| `FOOTER_TEXT`              | Text in the footer.                                                                                   | `"Your Company Name"`               |
+| `LAUNCH_DATE`              | Launch date (e.g., `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`). Set to `DISABLE` or leave as `YYYY-MM-DD` to hide. | `"YYYY-MM-DD"`                      |
+| `THEME_PREFERENCE`         | Site theme: `auto` (follows system preference), `light`, or `dark`.                                   | `"auto"`                            |
+| `ALLOWED_COUNTRY_ISO_CODE` | ISO 3166-1 alpha-2 country code for GeoIP restriction (e.g., `NL`, `US`). Set to `ALL` to disable.       | `"ALL"`                             |
+| `GEOIP_ACCOUNT_ID`         | Your MaxMind account ID. **Required for GeoIP restriction if `ALLOWED_COUNTRY_ISO_CODE` is not `ALL`.** | `""` (empty string)                 |
+| `GEOIP_LICENSE_KEY`        | Your MaxMind license key. **Required for GeoIP restriction if `ALLOWED_COUNTRY_ISO_CODE` is not `ALL`.**| `""` (empty string)                 |
+
 ## 📜 GeoIP Country Restriction Notice
-To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE`):
-1.  You **must** sign up for a free MaxMind GeoLite2 account: [https://www.maxmind.com/en/geolite2/signup](https://www.maxmind.com/en/geolite2/signup)
-2.  Create a license key: [https://www.maxmind.com/en/accounts/current/license-key](https://www.maxmind.com/en/accounts/current/license-key)
-3.  Set the `GEOIP_ACCOUNT_ID` (your numerical Account ID) and `GEOIP_LICENSE_KEY` environment variables when running the container. The entrypoint script will then attempt to download the database.
-4.  If these variables are not set, the GeoIP database will not be downloaded, and country restriction (other than "ALL") will not function correctly.
 
-## 🔧 Environment Variables
+To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE` not set to `ALL`):
+1.  **🔗 Sign up for MaxMind GeoLite2:** You **must** sign up for a free MaxMind GeoLite2 account: [https://www.maxmind.com/en/geolite2/signup](https://www.maxmind.com/en/geolite2/signup)
+2.  **🔑 Create a License Key:** Generate a license key from your MaxMind account: [https://www.maxmind.com/en/accounts/current/license-key](https://www.maxmind.com/en/accounts/current/license-key)
+3.  **⚙️ Set Environment Variables:** Provide your `GEOIP_ACCOUNT_ID` (your numerical Account ID) and `GEOIP_LICENSE_KEY` as environment variables when running the container. The entrypoint script will then attempt to download the necessary GeoIP database.
+4.  If these variables are not set, the GeoIP database will not be downloaded, and country restriction (other than "ALL") will **not** function.
 
-| Variable                   | Description                                                                  | Default Value                       |
-|---------------------------|------------------------------------------------------------------------------|---------------------------------------|
-| `PAGE_TITLE`              | Browser tab title                                                            | "Coming Soon!"                        |
-| `MAIN_HEADING`            | Main headline on the page                                                    | "🚀 My website is launching soon! 🚀" |
-| `SUB_HEADING`             | Paragraph below the main headline                                            | "We're working hard..."               |
-| `CONTACT_EMAIL`           | Contact email address                                                        | "info@yourdomain.com"             |
-| `SHOW_CONTACT_EMAIL`      | Set to "false" to hide the contact email section                             | "true"                                |
-| `FOOTER_TEXT`             | Text in the footer                                                           | "Your Company Name"                   |
-| `LAUNCH_DATE`             | Optional launch date (`YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`). Set to `DISABLE` to hide. | "YYYY-MM-DD"                      |
-| `THEME_PREFERENCE`        | Site theme: `auto` (system preference), `light`, or `dark`.                  | `auto`                                |
-| `ALLOWED_COUNTRY_ISO_CODE`| ISO 3166-1 alpha-2 country code. Set to `ALL` to disable.                    | `ALL`                                 |
-| `GEOIP_ACCOUNT_ID`        | Your MaxMind account ID.                                                     | `""`                                  |
-| `GEOIP_LICENSE_KEY`       | Your MaxMind license key.                                                    | `""`                                  |
+## 🚀 Deployment (Docker CLI)
 
-## 🐳 How to Use (Docker Run)
+1.  **🐳 Ensure Docker is installed** on your system.
+2.  **(Optional) 🔗 Get MaxMind GeoIP Credentials:** If you plan to use country restriction, follow the steps in the "GeoIP Country Restriction Notice" section above to get your `GEOIP_ACCOUNT_ID` and `GEOIP_LICENSE_KEY`.
+3.  **▶️ Run the following command in your terminal:**
 
+    ```bash
+    docker run -d \
+      --name my-coming-soon \
+      --restart unless-stopped \
+      -p 8080:80 \
+      -e PAGE_TITLE="My Awesome Site - Coming Soon!" \
+      -e MAIN_HEADING="🚧 Get Ready! Something Big is Coming! 🚧" \
+      -e SUB_HEADING="We're putting the finishing touches on our new project. Sign up for updates!" \
+      -e CONTACT_EMAIL="hello@awesomesite.com" \
+      -e FOOTER_TEXT="Awesome Site Inc." \
+      -e THEME_PREFERENCE="auto" \
+      -e LAUNCH_DATE="2025-03-15T10:00:00" \
+      # --- Optional GeoIP Configuration ---
+      # Uncomment and replace with your details if using GeoIP
+      # -e GEOIP_ACCOUNT_ID="YOUR_MAXMIND_ACCOUNT_ID" \
+      # -e GEOIP_LICENSE_KEY="YOUR_MAXMIND_LICENSE_KEY" \
+      # -e ALLOWED_COUNTRY_ISO_CODE="US" \ # Example: Only allow US
+      ghcr.io/programmer584/coming-soon-webpage:latest
+    ```
 
-```bash
-# Example without country restriction
-docker run -d \
-  --name my-coming-soon \
-  -p 8080:80 \
-  -e PAGE_TITLE="My Cool Site - Coming Soon!" \
-  -e MAIN_HEADING="🔥 MySite is on its way! 🔥" \
-  -e SUB_HEADING="Patience, young Padawan. We're almost ready." \
-  -e CONTACT_EMAIL="contact@mysite.com" \
-  -e FOOTER_TEXT="MySite Inc." \
-  -e THEME_PREFERENCE="dark" \ # Or "light" or "auto"
-  -e LAUNCH_DATE="2024-12-31T23:59:59" \
-  ghcr.io/programmer584/coming-soon-webpage:latest
+4.  **✏️ Adjust & Verify:**
+    *   **Replace placeholder values** like `YOUR_MAXMIND_ACCOUNT_ID` and `YOUR_MAXMIND_LICENSE_KEY` if you are using the GeoIP feature.
+    *   Modify any other environment variables (`-e VAR="value"`) to customize your page.
+    *   Adjust the host port mapping (`-p 8080:80`) if port `8080` is already in use on your system.
+    *   Open your browser and navigate to `http://server-ip:8080` to see your page.
 
-# Example WITH country restriction (e.g., only Netherlands)
-# Ensure you have a MaxMind account and replace XXXX with your details
-docker run -d \
-  --name my-coming-soon-nl \
-  -p 8081:80 \
-  -e PAGE_TITLE="Dutch Access Only!" \
-  -e MAIN_HEADING="Welkom!" \
-  -e GEOIP_ACCOUNT_ID="YOUR_MAXMIND_ACCOUNT_ID" \
-  -e GEOIP_LICENSE_KEY="YOUR_MAXMIND_LICENSE_KEY" \
-  -e ALLOWED_COUNTRY_ISO_CODE="NL" \
-  ghcr.io/programmer584/coming-soon-webpage:latest
+## ©️ License
+
+This project is licensed under the [MIT License](LICENSE).
