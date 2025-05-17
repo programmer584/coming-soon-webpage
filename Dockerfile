@@ -1,5 +1,5 @@
 # Use a lightweight Nginx image based on Alpine
-FROM nginx:latest-alpine
+FROM nginx:alpine
 
 # Install necessary packages:
 # gettext: for 'envsubst'
