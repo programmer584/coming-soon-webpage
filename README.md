@@ -12,6 +12,14 @@ A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Doc
 *   Served by a lightweight Nginx server
 *   Easy to deploy on your homelab!
 
+📸 **Screenshots**
+
+Hieronder zie je hoe de pagina eruitziet in light mode op een mobiel apparaat en in dark mode op een desktop.
+
+| Light Mode (Mobile) | Dark Mode (Desktop) |
+| :-----------------: | :-----------------: |
+| ![Light Mode on Mobile](./docs/screenshots/light_mode_mobile.png?raw=true "Light Mode on Mobile") | ![Dark Mode on Desktop](./docs/screenshots/dark_mode_desktop.png?raw=true "Dark Mode on Desktop") |
+
 📜 **GeoIP Country Restriction Notice**
 To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE`):
 1.  You **must** sign up for a free MaxMind GeoLite2 account: [https://www.maxmind.com/en/geolite2/signup](https://www.maxmind.com/en/geolite2/signup)
