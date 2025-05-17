@@ -25,7 +25,7 @@ To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE`):
 |---------------------------|------------------------------------------------------------------------------|---------------------------------------|
 | `PAGE_TITLE`              | Browser tab title                                                            | "Coming Soon!"                        |
 | `MAIN_HEADING`            | Main headline on the page                                                    | "🚀 My website is launching soon! 🚀" |
-| `SUB_HEADING`             | Paragraph below the main headline                                            | "We're working hard..."               |
+| `SUB_HEADING`             | Paragraph below the main headline                                            | "I am working hard..."               |
 | `CONTACT_EMAIL`           | Contact email address                                                        | "info@yourdomain.com"             |
 | `SHOW_CONTACT_EMAIL`      | Set to "false" to hide the contact email section                             | "true"                                |
 | `FOOTER_TEXT`             | Text in the footer                                                           | "Your Company Name"                   |
