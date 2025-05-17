@@ -33,7 +33,7 @@ The container is configured using environment variables:
 | `CONTACT_EMAIL`            | Contact email address.                                                                                | `"info@yourdomain.com"`             |
 | `SHOW_CONTACT_EMAIL`       | Set to `"false"` to hide the contact email section.                                                   | `"true"`                            |
 | `FOOTER_TEXT`              | Text in the footer.                                                                                   | `"Your Company Name"`               |
-| `LAUNCH_DATE`              | Launch date (e.g., `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS`). Set to `DISABLE` or leave as `YYYY-MM-DD` to hide. | `"YYYY-MM-DD"`                      |
+| `LAUNCH_DATE`              | Launch date in **European format**. Examples: `DD-MM-YYYY` (e.g., `15-03-2025`) or `DD-MM-YYYY HH:MM:SS` (e.g., `15-03-2025 10:00:00`). Set to `DISABLE` or leave as the default `YYYY-MM-DD` to hide the countdown. | `"YYYY-MM-DD"`                      |
 | `THEME_PREFERENCE`         | Site theme: `auto` (follows system preference), `light`, or `dark`.                                   | `"auto"`                            |
 | `ALLOWED_COUNTRY_ISO_CODE` | ISO 3166-1 alpha-2 country code for GeoIP restriction (e.g., `NL`, `US`). Set to `ALL` to disable.       | `"ALL"`                             |
 | `GEOIP_ACCOUNT_ID`         | Your MaxMind account ID. **Required for GeoIP restriction if `ALLOWED_COUNTRY_ISO_CODE` is not `ALL`.** | `""` (empty string)                 |
@@ -64,7 +64,7 @@ To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE` not set to `A
       -e CONTACT_EMAIL="hello@awesomesite.com" \
       -e FOOTER_TEXT="Awesome Site Inc." \
       -e THEME_PREFERENCE="auto" \
-      -e LAUNCH_DATE="2025-03-15T10:00:00" \
+      -e LAUNCH_DATE="15-03-2025 10:00:00" \
       # --- Optional GeoIP Configuration ---
       # Uncomment and replace with your details if using GeoIP
       # -e GEOIP_ACCOUNT_ID="YOUR_MAXMIND_ACCOUNT_ID" \
