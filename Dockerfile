@@ -7,7 +7,8 @@ RUN apk update && apk add --no-cache \
     curl \
     tar \
     nginx \
-    nginx-mod-http-geoip2
+    nginx-mod-http-geoip2 \
+    file
 
 # Environment variables for configuration (with defaults)
 ENV PAGE_TITLE="Coming Soon!" \
@@ -17,9 +18,7 @@ ENV PAGE_TITLE="Coming Soon!" \
     SHOW_CONTACT_EMAIL="true" \
     FOOTER_TEXT="Your Company Name" \
     LAUNCH_DATE="YYYY-MM-DD" \
-    # Theme Preference: "auto", "light", or "dark"
     THEME_PREFERENCE="auto" \
-    # GeoIP
     ALLOWED_COUNTRY_ISO_CODE="ALL" \
     GEOIP_ACCOUNT_ID="" \
     GEOIP_LICENSE_KEY="" \
@@ -37,7 +36,7 @@ RUN chmod +x /entrypoint.sh
 # Create necessary directories for Nginx
 RUN mkdir -p /run/nginx /var/log/nginx \
     && chown -R nginx:nginx /run/nginx /var/log/nginx \
-    && mkdir -p /usr/share/nginx/html # For your web content
+    && mkdir -p /usr/share/nginx/html
     # /usr/share/GeoIP will be created by entrypoint
 
 # Expose port 80
