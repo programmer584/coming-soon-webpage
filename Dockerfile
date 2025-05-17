@@ -11,7 +11,7 @@ RUN apk update && apk add --no-cache \
 
 # Environment variables for configuration (with defaults)
 ENV PAGE_TITLE="Coming Soon!" \
-    MAIN_HEADING="🚀 My website is launching soon! 🚀" \
+    MAIN_HEADING="🚀 My Website is Launching Soon! 🚀" \
     SUB_HEADING="We're working hard to build something amazing for you. Stay tuned!" \
     CONTACT_EMAIL="info@yourdomain.com" \
     SHOW_CONTACT_EMAIL="true" \
@@ -19,26 +19,18 @@ ENV PAGE_TITLE="Coming Soon!" \
     LAUNCH_DATE="YYYY-MM-DD" \
     # Theme Preference
     THEME_PREFERENCE="auto" \
-    # Light Theme Colors
-    LIGHT_THEME_BACKGROUND_COLOR="#f8f9fa" \
-    LIGHT_THEME_TEXT_COLOR="#212529" \
-    LIGHT_THEME_HEADING_GRADIENT_START="#0d6efd" \
-    LIGHT_THEME_HEADING_GRADIENT_END="#6f42c1" \
-    LIGHT_THEME_LINK_COLOR="#0d6efd" \
-    LIGHT_THEME_COUNTDOWN_COLOR="#17a2b8" \
-    LIGHT_THEME_CONTAINER_BACKGROUND_COLOR="rgba(255, 255, 255, 0.85)" \
-    LIGHT_THEME_CONTAINER_SHADOW_COLOR="rgba(0, 0, 0, 0.1)" \
-    LIGHT_THEME_COUNTDOWN_SPAN_BACKGROUND_COLOR="rgba(0, 0, 0, 0.04)" \
-    # Dark Theme Colors
-    DARK_THEME_BACKGROUND_COLOR="#121212" \
-    DARK_THEME_TEXT_COLOR="#e0e0e0" \
-    DARK_THEME_HEADING_GRADIENT_START="#17a2b8" \
-    DARK_THEME_HEADING_GRADIENT_END="#20c997" \
-    DARK_THEME_LINK_COLOR="#3498db" \
-    DARK_THEME_COUNTDOWN_COLOR="#ffc107" \
-    DARK_THEME_CONTAINER_BACKGROUND_COLOR="transparent" \
-    DARK_THEME_CONTAINER_SHADOW_COLOR="rgba(0, 0, 0, 0.5)" \
-    DARK_THEME_COUNTDOWN_SPAN_BACKGROUND_COLOR="rgba(255, 255, 255, 0.08)" \
+    # Light Theme Colors (defaults from style.css :root)
+    BACKGROUND_COLOR_LIGHT="#f4f7f6" \
+    TEXT_COLOR_LIGHT="#333333" \
+    HEADING_COLOR_LIGHT="#007bff" \
+    LINK_COLOR_LIGHT="#0056b3" \
+    COUNTDOWN_COLOR_LIGHT="#ff6347" \
+    # Dark Theme Colors (defaults from style.css html[data-theme="dark"])
+    BACKGROUND_COLOR_DARK="#2c3e50" \
+    TEXT_COLOR_DARK="#ecf0f1" \
+    HEADING_COLOR_DARK="#1abc9c" \
+    LINK_COLOR_DARK="#3498db" \
+    COUNTDOWN_COLOR_DARK="#e67e22" \
     # GeoIP
     ALLOWED_COUNTRY_ISO_CODE="ALL" \
     GEOIP_ACCOUNT_ID="" \
