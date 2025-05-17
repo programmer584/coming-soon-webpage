@@ -14,7 +14,7 @@ A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Doc
 
 📸 **Screenshots**
 
-Hieronder zie je hoe de pagina eruitziet in light mode op een mobiel apparaat en in dark mode op een desktop.
+Below, you can see how the page looks in light mode on a mobile device and in dark mode on a desktop.
 
 | Light Mode (Mobile) | Dark Mode (Desktop) |
 | :-----------------: | :-----------------: |
@@ -29,11 +29,11 @@ To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE`):
 
 🔧 **Environment Variables**
 
-| Variabele                  | Description                                                                  | Default Value                       |
+| Variable                   | Description                                                                  | Default Value                       |
 |---------------------------|------------------------------------------------------------------------------|---------------------------------------|
 | `PAGE_TITLE`              | Browser tab title                                                            | "Coming Soon!"                        |
 | `MAIN_HEADING`            | Main headline on the page                                                    | "🚀 My website is launching soon! 🚀" |
-| `SUB_HEADING`             | Paragraph below the main headline                                            | "I am working hard..."               |
+| `SUB_HEADING`             | Paragraph below the main headline                                            | "We're working hard..."               |
 | `CONTACT_EMAIL`           | Contact email address                                                        | "info@yourdomain.com"             |
 | `SHOW_CONTACT_EMAIL`      | Set to "false" to hide the contact email section                             | "true"                                |
 | `FOOTER_TEXT`             | Text in the footer                                                           | "Your Company Name"                   |
