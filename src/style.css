@@ -1,92 +1,144 @@
+/* style.css */
 /* Default (Light Theme) Variables */
 :root {
-    --bg-color: ${BACKGROUND_COLOR_LIGHT:-#f4f7f6};
-    --text-color: ${TEXT_COLOR_LIGHT:-#333333};
-    --heading-color: ${HEADING_COLOR_LIGHT:-#007bff};
-    --link-color: ${LINK_COLOR_LIGHT:-#0056b3};
-    --countdown-color: ${COUNTDOWN_COLOR_LIGHT:-#ff6347};
-    --container-bg-color: rgba(255, 255, 255, 0.8);
-    --container-shadow-color: rgba(0,0,0,0.1);
-    --countdown-span-bg: rgba(0,0,0,0.05);
+    /* General */
+    --theme-transition-duration: 0.3s;
+
+    /* Light Theme - Defaults from ENV */
+    --light-bg-color: ${LIGHT_THEME_BACKGROUND_COLOR:-#f8f9fa};
+    --light-text-color: ${LIGHT_THEME_TEXT_COLOR:-#212529};
+    --light-heading-gradient-start: ${LIGHT_THEME_HEADING_GRADIENT_START:-#0d6efd};
+    --light-heading-gradient-end: ${LIGHT_THEME_HEADING_GRADIENT_END:-#6f42c1};
+    --light-link-color: ${LIGHT_THEME_LINK_COLOR:-#0d6efd};
+    --light-countdown-color: ${LIGHT_THEME_COUNTDOWN_COLOR:-#17a2b8};
+    --light-container-bg-color: ${LIGHT_THEME_CONTAINER_BACKGROUND_COLOR:-rgba(255, 255, 255, 0.85)};
+    --light-container-shadow-color: ${LIGHT_THEME_CONTAINER_SHADOW_COLOR:-rgba(0, 0, 0, 0.1)};
+    --light-countdown-span-bg: ${LIGHT_THEME_COUNTDOWN_SPAN_BACKGROUND_COLOR:-rgba(0, 0, 0, 0.04)};
+
+    /* Set current theme variables, defaulting to Light Theme */
+    --bg-color: var(--light-bg-color);
+    --text-color: var(--light-text-color);
+    --heading-gradient-start: var(--light-heading-gradient-start);
+    --heading-gradient-end: var(--light-heading-gradient-end);
+    --link-color: var(--light-link-color);
+    --countdown-color: var(--light-countdown-color);
+    --container-bg-color: var(--light-container-bg-color);
+    --container-shadow-color: var(--light-container-shadow-color);
+    --countdown-span-bg: var(--light-countdown-span-bg);
 }
 
-/* Dark Theme Variables */
+/* Dark Theme Variables - Defaults from ENV */
 html[data-theme="dark"] {
-    --bg-color: ${BACKGROUND_COLOR_DARK:-#2c3e50};
-    --text-color: ${TEXT_COLOR_DARK:-#ecf0f1};
-    --heading-color: ${HEADING_COLOR_DARK:-#1abc9c};
-    --link-color: ${LINK_COLOR_DARK:-#3498db};
-    --countdown-color: ${COUNTDOWN_COLOR_DARK:-#e67e22};
-    --container-bg-color: rgba(0,0,0,0.2);
-    --container-shadow-color: rgba(0,0,0,0.3);
-    --countdown-span-bg: rgba(255,255,255,0.1);
+    --dark-bg-color: ${DARK_THEME_BACKGROUND_COLOR:-#121212};
+    --dark-text-color: ${DARK_THEME_TEXT_COLOR:-#e0e0e0};
+    --dark-heading-gradient-start: ${DARK_THEME_HEADING_GRADIENT_START:-#17a2b8}; /* Cyan */
+    --dark-heading-gradient-end: ${DARK_THEME_HEADING_GRADIENT_END:-#20c997};   /* Teal/Green */
+    --dark-link-color: ${DARK_THEME_LINK_COLOR:-#3498db};
+    --dark-countdown-color: ${DARK_THEME_COUNTDOWN_COLOR:-#ffc107}; /* Amber */
+    --dark-container-bg-color: ${DARK_THEME_CONTAINER_BACKGROUND_COLOR:-transparent}; /* Key change for dark mode container */
+    --dark-container-shadow-color: ${DARK_THEME_CONTAINER_SHADOW_COLOR:-rgba(0, 0, 0, 0.5)}; /* Stronger shadow for definition if bg is transparent */
+    --dark-countdown-span-bg: ${DARK_THEME_COUNTDOWN_SPAN_BACKGROUND_COLOR:-rgba(255, 255, 255, 0.08)};
+
+    /* Override with Dark Theme variables */
+    --bg-color: var(--dark-bg-color);
+    --text-color: var(--dark-text-color);
+    --heading-gradient-start: var(--dark-heading-gradient-start);
+    --heading-gradient-end: var(--dark-heading-gradient-end);
+    --link-color: var(--dark-link-color);
+    --countdown-color: var(--dark-countdown-color);
+    --container-bg-color: var(--dark-container-bg-color);
+    --container-shadow-color: var(--dark-container-shadow-color);
+    --countdown-span-bg: var(--dark-countdown-span-bg);
 }
 
 body {
     font-family: 'Roboto', sans-serif;
     background-color: var(--bg-color);
-    color: var(--text-color); 
+    color: var(--text-color);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    padding: 20px; /* Add some padding to body for smaller screens */
+    box-sizing: border-box; /* Include padding in width/height calculations */
     text-align: center;
-    overflow: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden; /* Prevent horizontal scroll on very narrow screens */
+    transition: background-color var(--theme-transition-duration) ease, color var(--theme-transition-duration) ease;
 }
 
 .container {
-    padding: 20px;
+    padding: 30px 35px; /* Adjusted padding */
     background-color: var(--container-bg-color);
-    border-radius: 10px;
-    box-shadow: 0 0 20px var(--container-shadow-color); 
-    animation: fadeIn 1s ease-out;
-    transition: background-color 0.3s ease; 
+    border-radius: 12px;
+    box-shadow: 0 8px 30px var(--container-shadow-color); /* Softer, more prominent shadow */
+    animation: fadeIn 0.8s ease-out;
+    transition: background-color var(--theme-transition-duration) ease, box-shadow var(--theme-transition-duration) ease;
+    max-width: 650px;
+    width: 100%; /* Make container take full width up to max-width */
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: translateY(15px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 h1 {
-    font-size: 2.5em;
-    margin-bottom: 0.5em;
-    color: var(--heading-color); 
+    font-size: clamp(2em, 5vw, 2.8em); /* Responsive font size, slightly smaller max */
+    margin-bottom: 0.6em;
+    font-weight: 700;
+    line-height: 1.2;
+    background: linear-gradient(90deg, var(--heading-gradient-start), var(--heading-gradient-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--heading-gradient-start); /* Fallback */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05); /* Very subtle shadow */
+}
+
+html[data-theme="dark"] h1 {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* Slightly stronger for dark mode gradient */
 }
 
 p {
-    font-size: 1.2em;
-    line-height: 1.6;
+    font-size: clamp(1em, 2.5vw, 1.15em); /* Responsive font size */
+    line-height: 1.75;
+    margin-bottom: 1.8em;
 }
 
 a {
-    color: var(--link-color); 
+    color: var(--link-color);
     text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
 }
 
 a:hover {
+    color: var(--heading-gradient-end); /* Use the end color of the heading gradient for hover */
     text-decoration: underline;
 }
 
 #countdown {
-    font-size: 1.5em;
-    margin: 20px 0;
-    color: var(--countdown-color); 
+    font-size: clamp(1.3em, 4.5vw, 1.9em);
+    margin: 25px 0;
+    color: var(--countdown-color);
+    font-weight: 500; /* Slightly less bold than 700 for a cleaner look */
 }
 
 #countdown span {
     display: inline-block;
-    padding: 5px 10px;
-    background-color: var(--countdown-span-bg); 
-    border-radius: 5px;
-    margin: 0 5px;
-    transition: background-color 0.3s ease;
+    padding: 10px 18px;
+    background-color: var(--countdown-span-bg);
+    border-radius: 8px;
+    margin: 5px 8px; /* Allow wrapping on small screens */
+    transition: background-color var(--theme-transition-duration) ease, color var(--theme-transition-duration) ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.07);
+    min-width: 60px; /* Ensure spans have some minimum width */
+    box-sizing: border-box;
 }
 
 footer {
-    margin-top: 30px;
-    font-size: 0.9em;
-    opacity: 0.7;
+    margin-top: 35px;
+    font-size: 0.85em;
+    opacity: 0.75;
 }
