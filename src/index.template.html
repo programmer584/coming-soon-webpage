@@ -70,10 +70,26 @@
         }
 
         // Handle countdown
-        const launchDate = "${LAUNCH_DATE}";
-        if (launchDate && launchDate !== "YYYY-MM-DD" && launchDate !== "DISABLE") {
+        // Make launchDate globally available for countdown.js
+        window.launchDate = "${LAUNCH_DATE}";
+
+        if (window.launchDate && window.launchDate !== "YYYY-MM-DD" && window.launchDate !== "DISABLE") {
             const script = document.createElement('script');
             script.src = 'countdown.js';
+            script.onload = function() {
+                if (typeof startCountdown === 'function') {
+                    startCountdown();
+                } else {
+                    console.error("startCountdown function not found in countdown.js");
+                    const countdownDiv = document.getElementById("countdown");
+                    if(countdownDiv) countdownDiv.innerHTML = "Error loading countdown function.";
+                }
+            };
+            script.onerror = function() {
+                console.error("Failed to load countdown.js");
+                const countdownDiv = document.getElementById("countdown");
+                if(countdownDiv) countdownDiv.innerHTML = "Error loading countdown script.";
+            };
             document.body.appendChild(script);
         } else {
             const countdownDiv = document.getElementById("countdown");
