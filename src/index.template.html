@@ -11,7 +11,7 @@
     <script>
         // Theme management script
         (function() {
-            const preferredTheme = "${THEME_PREFERENCE:-auto}".toLowerCase(); // 'auto', 'light', 'dark'
+            const preferredTheme = "${THEME_PREFERENCE}".toLowerCase(); // 'auto', 'light', 'dark'
             let currentTheme = 'light'; // Default
 
             function applyTheme(theme) {
