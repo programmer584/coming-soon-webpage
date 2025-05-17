@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light"> <!-- Default theme, JS will update this -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,36 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        // Theme management script
+        (function() {
+            const preferredTheme = "${THEME_PREFERENCE:-auto}".toLowerCase(); // 'auto', 'light', 'dark'
+            let currentTheme = 'light'; // Default
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                currentTheme = theme;
+            }
+
+            function getSystemPreference() {
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+
+            if (preferredTheme === 'auto') {
+                applyTheme(getSystemPreference());
+                // Listen for changes in system preference if auto
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                    if (preferredTheme === 'auto') { // Double check in case it was changed later
+                        applyTheme(e.matches ? 'dark' : 'light');
+                    }
+                });
+            } else if (preferredTheme === 'dark') {
+                applyTheme('dark');
+            } else {
+                applyTheme('light'); // Default to light if invalid or 'light'
+            }
+        })();
+    </script>
 </head>
 <body>
     <div class="container">
@@ -31,7 +61,7 @@
         document.getElementById('year').textContent = new Date().getFullYear();
 
         // Handle contact email visibility
-        const showContactEmail = "${SHOW_CONTACT_EMAIL}"; // Will be true or false as a string
+        const showContactEmail = "${SHOW_CONTACT_EMAIL}";
         const contactEmailValue = "${CONTACT_EMAIL}";
         const contactSection = document.getElementById('contact-section');
 
@@ -40,7 +70,7 @@
         }
 
         // Handle countdown
-        const launchDate = "${LAUNCH_DATE}"; // Will be replaced by envsubst
+        const launchDate = "${LAUNCH_DATE}";
         if (launchDate && launchDate !== "YYYY-MM-DD" && launchDate !== "DISABLE") {
             const script = document.createElement('script');
             script.src = 'countdown.js';

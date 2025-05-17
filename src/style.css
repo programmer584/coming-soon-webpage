@@ -1,7 +1,31 @@
+/* Default (Light Theme) Variables */
+:root {
+    --bg-color: ${BACKGROUND_COLOR_LIGHT:-#f4f7f6};
+    --text-color: ${TEXT_COLOR_LIGHT:-#333333};
+    --heading-color: ${HEADING_COLOR_LIGHT:-#007bff};
+    --link-color: ${LINK_COLOR_LIGHT:-#0056b3};
+    --countdown-color: ${COUNTDOWN_COLOR_LIGHT:-#ff6347};
+    --container-bg-color: rgba(255, 255, 255, 0.8);
+    --container-shadow-color: rgba(0,0,0,0.1);
+    --countdown-span-bg: rgba(0,0,0,0.05);
+}
+
+/* Dark Theme Variables */
+html[data-theme="dark"] {
+    --bg-color: ${BACKGROUND_COLOR_DARK:-#2c3e50};
+    --text-color: ${TEXT_COLOR_DARK:-#ecf0f1};
+    --heading-color: ${HEADING_COLOR_DARK:-#1abc9c};
+    --link-color: ${LINK_COLOR_DARK:-#3498db};
+    --countdown-color: ${COUNTDOWN_COLOR_DARK:-#e67e22};
+    --container-bg-color: rgba(0,0,0,0.2);
+    --container-shadow-color: rgba(0,0,0,0.3);
+    --countdown-span-bg: rgba(255,255,255,0.1);
+}
+
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: ${BACKGROUND_COLOR:-#2c3e50};
-    color: ${TEXT_COLOR:-#ecf0f1};
+    background-color: var(--bg-color);
+    color: var(--text-color); 
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,46 +33,58 @@ body {
     margin: 0;
     text-align: center;
     overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
+
 .container {
     padding: 20px;
-    background-color: rgba(0,0,0,0.1);
+    background-color: var(--container-bg-color);
     border-radius: 10px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    box-shadow: 0 0 20px var(--container-shadow-color); 
     animation: fadeIn 1s ease-out;
+    transition: background-color 0.3s ease; 
 }
+
 @keyframes fadeIn {
     from { opacity: 0; transform: scale(0.95); }
     to { opacity: 1; transform: scale(1); }
 }
+
 h1 {
     font-size: 2.5em;
     margin-bottom: 0.5em;
-    color: ${HEADING_COLOR:-#1abc9c};
+    color: var(--heading-color); 
 }
+
 p {
     font-size: 1.2em;
     line-height: 1.6;
 }
+
 a {
-    color: ${LINK_COLOR:-#3498db};
+    color: var(--link-color); 
     text-decoration: none;
 }
+
 a:hover {
     text-decoration: underline;
 }
+
 #countdown {
     font-size: 1.5em;
     margin: 20px 0;
-    color: ${COUNTDOWN_COLOR:-#e67e22};
+    color: var(--countdown-color); 
 }
+
 #countdown span {
     display: inline-block;
     padding: 5px 10px;
-    background-color: rgba(255,255,255,0.1);
+    background-color: var(--countdown-span-bg); 
     border-radius: 5px;
     margin: 0 5px;
+    transition: background-color 0.3s ease;
 }
+
 footer {
     margin-top: 30px;
     font-size: 0.9em;
