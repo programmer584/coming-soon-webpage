@@ -12,7 +12,7 @@ RUN apk update && apk add --no-cache \
 # Environment variables for configuration (with defaults)
 ENV PAGE_TITLE="Coming Soon!" \
     MAIN_HEADING="🚀 My website is launching soon! 🚀" \
-    SUB_HEADING="We're working hard to build something amazing for you. Stay tuned!" \
+    SUB_HEADING="I am working hard to build something amazing for you. Stay tuned!" \
     CONTACT_EMAIL="info@yourdomain.com" \
     SHOW_CONTACT_EMAIL="true" \
     FOOTER_TEXT="Your Company Name" \
