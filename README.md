@@ -1,8 +1,8 @@
 # 🚀 Coming Soon Docker Page 🚀
 
-A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Docker container. Easily configurable with environment variables . Includes optional country-based IP restriction and countdown timer.
+A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Docker container. Easily configurable with environment variables. Includes optional country-based IP restriction and countdown timer.
 
-✨ **Features**
+## ✨ Features
 *   Modern look & feel with predefined light and dark themes using Google Fonts (Roboto)
 *   Fully responsive
 *   Customizable texts (title, headings, contact) via environment variables
@@ -12,7 +12,7 @@ A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Doc
 *   Served by a lightweight Nginx server
 *   Easy to deploy on your homelab!
 
-📸 **Screenshots**
+## 📸 Screenshots
 
 Below, you can see how the page looks in light mode on a mobile device and in dark mode on a desktop.
 
@@ -20,14 +20,14 @@ Below, you can see how the page looks in light mode on a mobile device and in da
 | :-----------------: | :-----------------: |
 | ![Light Mode on Mobile](./docs/screenshots/light_mode_mobile.png?raw=true "Light Mode on Mobile") | ![Dark Mode on Desktop](./docs/screenshots/dark_mode_desktop.png?raw=true "Dark Mode on Desktop") |
 
-📜 **GeoIP Country Restriction Notice**
+## 📜 GeoIP Country Restriction Notice
 To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE`):
 1.  You **must** sign up for a free MaxMind GeoLite2 account: [https://www.maxmind.com/en/geolite2/signup](https://www.maxmind.com/en/geolite2/signup)
 2.  Create a license key: [https://www.maxmind.com/en/accounts/current/license-key](https://www.maxmind.com/en/accounts/current/license-key)
 3.  Set the `GEOIP_ACCOUNT_ID` (your numerical Account ID) and `GEOIP_LICENSE_KEY` environment variables when running the container. The entrypoint script will then attempt to download the database.
 4.  If these variables are not set, the GeoIP database will not be downloaded, and country restriction (other than "ALL") will not function correctly.
 
-🔧 **Environment Variables**
+## 🔧 Environment Variables
 
 | Variable                   | Description                                                                  | Default Value                       |
 |---------------------------|------------------------------------------------------------------------------|---------------------------------------|
@@ -43,7 +43,7 @@ To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE`):
 | `GEOIP_ACCOUNT_ID`        | Your MaxMind account ID.                                                     | `""`                                  |
 | `GEOIP_LICENSE_KEY`       | Your MaxMind license key.                                                    | `""`                                  |
 
-🐳 **How to Use (Docker Run)**
+## 🐳 How to Use (Docker Run)
 
 
 ```bash
