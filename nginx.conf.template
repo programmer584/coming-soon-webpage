@@ -1,0 +1,54 @@
+
+# Load GeoIP2 module
+load_module /usr/lib/nginx/modules/ngx_http_geoip2_module.so;
+
+events {
+    worker_connections 768;
+}
+
+http {
+    include /etc/nginx/mime.types;
+    default_type application/octet-stream;
+
+    # Define path to GeoIP2 database and how to map it
+    geoip2 /usr/share/GeoIP/GeoLite2-Country.mmdb {
+        auto_reload 12h; # Reload database periodically
+        $geoip2_data_country_code country code;
+    }
+
+    server {
+        listen 80;
+        server_name localhost; # Will be overridden by reverse proxy
+
+        root /usr/share/nginx/html;
+        index index.html index.htm;
+
+        location / {
+            # Country restriction logic
+            # If ALLOWED_COUNTRY_ISO_CODE is set and not "ALL"
+            # And the visitor's country does not match
+            # Then return 403 Forbidden
+            if ( $allowed_country_iso_code != "ALL" ) {
+                if ( $geoip2_data_country_code != $allowed_country_iso_code ) {
+                    return 403; # Forbidden
+                }
+            }
+            try_files $uri $uri/ /index.html;
+        }
+
+        # Optional: Disable access logging for less noise
+        # access_log off;
+
+        # Error pages (optional, can be customized)
+        error_page 403 /403.html;
+        location = /403.html {
+            root /usr/share/nginx/html_errors; # You'd need to create this error page
+            internal;
+        }
+        error_page 500 502 503 504 /50x.html;
+        location = /50x.html {
+            root /usr/share/nginx/html_errors; # You'd need to create this error page
+            internal;
+        }
+    }
+}

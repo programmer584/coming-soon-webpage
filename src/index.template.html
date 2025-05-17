@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${PAGE_TITLE}</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>${MAIN_HEADING}</h1>
+        </header>
+        <main>
+            <p>${SUB_HEADING}</p>
+            <div id="countdown">
+                <!-- Countdown will be inserted here by JS if LAUNCH_DATE is set -->
+            </div>
+            <div class="contact" id="contact-section">
+                <p>Questions? Email me: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+            </div>
+        </main>
+        <footer>
+            <p>© <span id="year"></span> ${FOOTER_TEXT}</p>
+        </footer>
+    </div>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Handle contact email visibility
+        const showContactEmail = "${SHOW_CONTACT_EMAIL}"; // Will be true or false as a string
+        const contactEmailValue = "${CONTACT_EMAIL}";
+        const contactSection = document.getElementById('contact-section');
+
+        if (showContactEmail.toLowerCase() === 'false' || !contactEmailValue) {
+            if(contactSection) contactSection.style.display = 'none';
+        }
+
+        // Handle countdown
+        const launchDate = "${LAUNCH_DATE}"; // Will be replaced by envsubst
+        if (launchDate && launchDate !== "YYYY-MM-DD" && launchDate !== "DISABLE") {
+            const script = document.createElement('script');
+            script.src = 'countdown.js';
+            document.body.appendChild(script);
+        } else {
+            const countdownDiv = document.getElementById("countdown");
+            if(countdownDiv) countdownDiv.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
