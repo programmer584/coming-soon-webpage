@@ -35,6 +35,7 @@ The container is configured using environment variables:
 | `FOOTER_TEXT`              | Text in the footer.                                                                                   | `"Your Company Name"`               |
 | `LAUNCH_DATE`              | Launch date in **European format**. Examples: `DD-MM-YYYY` (e.g., `15-03-2025`) or `DD-MM-YYYY HH:MM:SS` (e.g., `15-03-2025 10:00:00`). Set to `DISABLE` or leave as the default `YYYY-MM-DD` to hide the countdown. | `"YYYY-MM-DD"`                      |
 | `THEME_PREFERENCE`         | Site theme: `auto` (follows system preference), `light`, or `dark`.                                   | `"auto"`                            |
+| `LOG_LEVEL`                | Log verbosity for the entrypoint script and Nginx error logs. Available: `DEBUG`, `INFO`, `WARN`, `ERROR`, `NONE`. Affects both script logs and Nginx error log level. | `"INFO"`                            |
 | `ALLOWED_COUNTRY_ISO_CODE` | ISO 3166-1 alpha-2 country code for GeoIP restriction (e.g., `NL`, `US`). Set to `ALL` to disable.       | `"ALL"`                             |
 | `GEOIP_ACCOUNT_ID`         | Your MaxMind account ID. **Required for GeoIP restriction if `ALLOWED_COUNTRY_ISO_CODE` is not `ALL`.** | `""` (empty string)                 |
 | `GEOIP_LICENSE_KEY`        | Your MaxMind license key. **Required for GeoIP restriction if `ALLOWED_COUNTRY_ISO_CODE` is not `ALL`.**| `""` (empty string)                 |
@@ -65,6 +66,7 @@ To use the country restriction feature (`ALLOWED_COUNTRY_ISO_CODE` not set to `A
       -e FOOTER_TEXT="Awesome Site Inc." \
       -e THEME_PREFERENCE="auto" \
       -e LAUNCH_DATE="15-03-2025 10:00:00" \
+      -e LOG_LEVEL="DEBUG" \ # Set to DEBUG for verbose logging, or WARN, ERROR, NONE
       # --- Optional GeoIP Configuration ---
       # Uncomment and replace with your details if using GeoIP
       # -e GEOIP_ACCOUNT_ID="YOUR_MAXMIND_ACCOUNT_ID" \

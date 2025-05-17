@@ -22,7 +22,10 @@ ENV PAGE_TITLE="Coming Soon!" \
     # GeoIP
     ALLOWED_COUNTRY_ISO_CODE="ALL" \
     GEOIP_ACCOUNT_ID="" \
-    GEOIP_LICENSE_KEY=""
+    GEOIP_LICENSE_KEY="" \
+    # Logging Configuration
+    # Available levels: DEBUG, INFO, WARN, ERROR, NONE
+    LOG_LEVEL="INFO"
 
 # Copy HTML/CSS/JS template files
 COPY ./src/ /app_templates/
