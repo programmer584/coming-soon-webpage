@@ -66,97 +66,11 @@ log "INFO" "  SHOW_CONTACT_EMAIL:       '${SHOW_CONTACT_EMAIL}'"
 log "INFO" "  FOOTER_TEXT:              '${FOOTER_TEXT}'"
 log "INFO" "  LAUNCH_DATE:              '${LAUNCH_DATE}'"
 log "INFO" "  THEME_PREFERENCE:         '${THEME_PREFERENCE}'"
-log "INFO" "  ALLOWED_COUNTRY_ISO_CODE: '${ALLOWED_COUNTRY_ISO_CODE}'"
-
-if [ -n "$GEOIP_ACCOUNT_ID" ]; then
-    log "INFO" "  GEOIP_ACCOUNT_ID:         Set (value not logged for security)"
-else
-    log "INFO" "  GEOIP_ACCOUNT_ID:         NOT set"
-fi
-
-if [ -n "$GEOIP_LICENSE_KEY" ]; then
-    log "INFO" "  GEOIP_LICENSE_KEY:        Set (value not logged for security)"
-else
-    log "INFO" "  GEOIP_LICENSE_KEY:        NOT set"
-fi
 log "INFO" "-----------------------------------------------------"
 
 
-log "INFO" "Creating required directories: /usr/share/nginx/html, /usr/share/GeoIP, /usr/share/nginx/html_errors, /etc/nginx/conf.d"
-mkdir -p /usr/share/nginx/html /usr/share/GeoIP /usr/share/nginx/html_errors /etc/nginx/conf.d
-
-GEOIP_DB_PATH="/usr/share/GeoIP/GeoLite2-Country.mmdb"
-GEOIP_CONFIG_NEEDED=false
-GEOIP_DB_DOWNLOADED=false
-
-# --- GeoIP Database Download ---
-log "INFO" "Processing GeoIP configuration..."
-if [ -n "$GEOIP_ACCOUNT_ID" ] && [ -n "$GEOIP_LICENSE_KEY" ]; then
-    log "INFO" "GEOIP_ACCOUNT_ID and GEOIP_LICENSE_KEY are set. Attempting to download GeoLite2-Country database..."
-    GEOIP_DOWNLOAD_URL="https://download.maxmind.com/app/geoip_download?edition_id=GeoLite2-Country&license_key=${GEOIP_LICENSE_KEY}&suffix=tar.gz"
-    CURL_OUTPUT_FILE="/tmp/curl_geoip_stderr.txt"
-    GEOIP_TEMP_ARCHIVE="/tmp/geoip.tar.gz"
-
-    log "DEBUG" "GeoIP Download URL (key redacted for log): $(echo "$GEOIP_DOWNLOAD_URL" | sed 's/license_key=[^&]*/license_key=REDACTED/')"
-
-    CURL_EXIT_CODE=0
-    HTTP_STATUS_CODE=""
-
-    set +e
-    HTTP_STATUS_CODE=$(curl --connect-timeout 15 --max-time 60 -f -s -L -w "%{http_code}" -o "$GEOIP_TEMP_ARCHIVE" "$GEOIP_DOWNLOAD_URL" 2> "$CURL_OUTPUT_FILE")
-    CURL_EXIT_CODE=$?
-    set -e
-
-    CURL_STDERR_OUTPUT=$(cat "$CURL_OUTPUT_FILE")
-
-    log "DEBUG" "Curl command finished. Curl Exit Code: $CURL_EXIT_CODE, HTTP Status Code: $HTTP_STATUS_CODE."
-    if [ -s "$CURL_OUTPUT_FILE" ]; then
-        log "DEBUG" "Curl stderr output:"
-        while IFS= read -r line; do log "DEBUG" "  $line"; done < "$CURL_OUTPUT_FILE"
-    fi
-    rm -f "$CURL_OUTPUT_FILE"
-
-    if [ "$CURL_EXIT_CODE" -ne 0 ]; then
-        log "ERROR" "Curl command itself failed with exit code $CURL_EXIT_CODE. GeoIP database download aborted."
-    elif [ "$HTTP_STATUS_CODE" -eq 200 ]; then
-        log "INFO" "GeoIP database downloaded successfully (HTTP $HTTP_STATUS_CODE). Attempting to extract..."
-        if ! file "$GEOIP_TEMP_ARCHIVE" | grep -q 'gzip compressed data'; then
-            log "ERROR" "Downloaded file $GEOIP_TEMP_ARCHIVE does not appear to be a valid gzip archive. MaxMind might have returned an error page."
-            if [ "$(wc -c < "$GEOIP_TEMP_ARCHIVE")" -lt 1024 ] && head -n 5 "$GEOIP_TEMP_ARCHIVE" | grep -q -e '<html>' -e '<!DOCTYPE html>'; then
-                log "DEBUG" "Beginning of downloaded file (potential HTML error page from MaxMind):"
-                head -n 10 "$GEOIP_TEMP_ARCHIVE" | while IFS= read -r line; do log "DEBUG" "  $line"; done
-            fi
-        elif tar --wildcards -xzf "$GEOIP_TEMP_ARCHIVE" -C /usr/share/GeoIP --strip-components=1 "GeoLite2-Country_*/GeoLite2-Country.mmdb"; then
-            log "INFO" "GeoLite2-Country database extracted successfully to $GEOIP_DB_PATH."
-            GEOIP_DB_DOWNLOADED=true
-        else
-            TAR_EXIT_CODE=$?
-            log "ERROR" "Failed to extract GeoLite2-Country database from $GEOIP_TEMP_ARCHIVE. It might be corrupted or not the expected format (tar exit code: $TAR_EXIT_CODE)."
-        fi
-        rm -f "$GEOIP_TEMP_ARCHIVE"
-    else
-        log "ERROR" "Failed to download GeoLite2-Country database. HTTP Status: $HTTP_STATUS_CODE."
-        log "ERROR" "Please check GEOIP_ACCOUNT_ID, GEOIP_LICENSE_KEY, MaxMind service status, and that your MaxMind account is configured to allow downloads for this key."
-    fi
-else
-    log "INFO" "GEOIP_ACCOUNT_ID or GEOIP_LICENSE_KEY not set. Skipping GeoIP database download."
-    if [ "$ALLOWED_COUNTRY_ISO_CODE" != "ALL" ]; then
-        log "WARN" "Country restriction for '$ALLOWED_COUNTRY_ISO_CODE' is configured, but GeoIP database cannot be downloaded (credentials missing). Restriction will NOT be active."
-    fi
-fi
-
-if [ "$ALLOWED_COUNTRY_ISO_CODE" != "ALL" ] && [ "$GEOIP_DB_DOWNLOADED" = "true" ]; then
-    GEOIP_CONFIG_NEEDED=true
-    log "INFO" "GeoIP country restriction WILL BE ENABLED for country code: $ALLOWED_COUNTRY_ISO_CODE."
-else
-    if [ "$ALLOWED_COUNTRY_ISO_CODE" != "ALL" ] && [ "$GEOIP_DB_DOWNLOADED" = "false" ]; then
-        log "WARN" "GeoIP country restriction for '$ALLOWED_COUNTRY_ISO_CODE' was intended but GeoIP database is not available. Restriction will NOT be active."
-    elif [ "$ALLOWED_COUNTRY_ISO_CODE" = "ALL" ]; then
-        log "INFO" "GeoIP country restriction is disabled (ALLOWED_COUNTRY_ISO_CODE is 'ALL')."
-    else
-        log "INFO" "GeoIP country restriction will not be enabled (DB not available, or code is 'ALL')."
-    fi
-fi
+log "INFO" "Creating required directories: /usr/share/nginx/html, /usr/share/nginx/html_errors, /etc/nginx/conf.d"
+mkdir -p /usr/share/nginx/html /usr/share/nginx/html_errors /etc/nginx/conf.d
 
 # --- Nginx Error Log Level Configuration ---
 NGINX_ERROR_LOG_LEVEL="warn" # Default
@@ -174,9 +88,6 @@ log "INFO" "Nginx error_log level will be set to: '$NGINX_ERROR_LOG_LEVEL'."
 log "INFO" "Generating Nginx configuration (/etc/nginx/nginx.conf)..."
 NGINX_CONF_CONTENT=$(cat <<EOF
 # Main Nginx config generated by entrypoint.sh
-# Explicitly load the GeoIP2 module
-load_module modules/ngx_http_geoip2_module.so; # <--- DEZE REGEL IS TOEGEVOEGD
-
 worker_processes auto;
 pid /run/nginx.pid;
 
@@ -198,26 +109,14 @@ http {
     tcp_nopush      on;
     keepalive_timeout  65;
 
-    # GEOIP_HTTP_BLOCK_PLACEHOLDER
-
     server {
         listen 80;
         server_name localhost;
         root /usr/share/nginx/html;
         index index.html index.htm;
 
-        # GEOIP_SERVER_LOCATION_BLOCK_PLACEHOLDER
-
         location / {
             try_files \$uri \$uri/ /index.html;
-        }
-
-        error_page 403 /403_custom.html;
-        location = /403_custom.html {
-            root /usr/share/nginx/html_errors;
-            internal;
-            default_type text/html;
-            return 403 '<html><head><title>403 Forbidden</title></head><body><h1>403 Forbidden</h1><p>Access from your location is not permitted or there might be a GeoIP configuration issue.</p></body></html>';
         }
 
         error_page 500 502 503 504 /50x.html;
@@ -229,26 +128,6 @@ http {
 }
 EOF
 )
-GEOIP_HTTP_BLOCK=""
-GEOIP_SERVER_LOCATION_BLOCK=""
-if [ "$GEOIP_CONFIG_NEEDED" = "true" ]; then
-    log "INFO" "Adding GeoIP specific blocks to Nginx configuration."
-    GEOIP_HTTP_BLOCK=$(cat <<EOF
-    geoip2 $GEOIP_DB_PATH {
-        auto_reload 12h;
-        \$geoip2_data_country_code country code;
-    }
-EOF
-)
-    GEOIP_SERVER_LOCATION_BLOCK=$(cat <<EOF
-        if ( \$geoip2_data_country_code != "$ALLOWED_COUNTRY_ISO_CODE" ) {
-            return 403;
-        }
-EOF
-)
-fi
-NGINX_CONF_CONTENT="${NGINX_CONF_CONTENT//\# GEOIP_HTTP_BLOCK_PLACEHOLDER/$GEOIP_HTTP_BLOCK}"
-NGINX_CONF_CONTENT="${NGINX_CONF_CONTENT//\# GEOIP_SERVER_LOCATION_BLOCK_PLACEHOLDER/$GEOIP_SERVER_LOCATION_BLOCK}"
 echo "$NGINX_CONF_CONTENT" > /etc/nginx/nginx.conf
 log "INFO" "Nginx configuration successfully written."
 
@@ -285,10 +164,10 @@ else
     log "WARN" "  File /app_templates/countdown.js not found, skipping copy."
 fi
 
-if [ ! -f /usr/share/nginx/html_errors/403_custom.html ]; then
-  log "INFO" "Creating default /usr/share/nginx/html_errors/403_custom.html as it does not exist."
+if [ ! -f /usr/share/nginx/html_errors/50x.html ]; then
+  log "INFO" "Creating default /usr/share/nginx/html_errors/50x.html as it does not exist."
   mkdir -p /usr/share/nginx/html_errors
-  echo "<html><head><title>403 Forbidden</title></head><body><h1>403 Forbidden</h1><p>Access from your location is not permitted.</p></body></html>" > /usr/share/nginx/html_errors/403_custom.html
+  echo "<html><head><title>Server Error</title></head><body><h1>Server Error</h1><p>An error occurred on the server.</p></body></html>" > /usr/share/nginx/html_errors/50x.html
 fi
 
 log "INFO" "-----------------------------------------------------"

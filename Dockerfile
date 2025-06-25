@@ -4,11 +4,7 @@ FROM alpine:latest
 # Install Nginx and necessary packages from Alpine's repositories
 RUN apk update && apk add --no-cache \
     gettext \
-    curl \
-    tar \
-    nginx \
-    nginx-mod-http-geoip2 \
-    file
+    nginx
 
 # Environment variables for configuration (with defaults)
 ENV PAGE_TITLE="Coming Soon!" \
@@ -19,9 +15,6 @@ ENV PAGE_TITLE="Coming Soon!" \
     FOOTER_TEXT="Your Company Name" \
     LAUNCH_DATE="YYYY-MM-DD" \
     THEME_PREFERENCE="auto" \
-    ALLOWED_COUNTRY_ISO_CODE="ALL" \
-    GEOIP_ACCOUNT_ID="" \
-    GEOIP_LICENSE_KEY="" \
     # Logging Configuration
     # Available levels: DEBUG, INFO, WARN, ERROR, NONE
     LOG_LEVEL="INFO"
@@ -37,7 +30,6 @@ RUN chmod +x /entrypoint.sh
 RUN mkdir -p /run/nginx /var/log/nginx \
     && chown -R nginx:nginx /run/nginx /var/log/nginx \
     && mkdir -p /usr/share/nginx/html
-    # /usr/share/GeoIP will be created by entrypoint
 
 # Expose port 80
 EXPOSE 80
