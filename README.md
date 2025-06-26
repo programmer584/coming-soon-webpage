@@ -1,4 +1,4 @@
-# 🚀 Coming Soon Docker Page 🚀
+# 🚀 Coming soon Docker page 🚀
 
 A simple, modern, and customizable "Coming Soon" page, served via Nginx in a Docker container. Easily configurable with environment variables, includes optional country-based IP restriction, and a countdown timer. ✨
 
