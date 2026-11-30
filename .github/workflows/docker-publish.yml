@@ -5,11 +5,18 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  schedule:
+    # Elke maandag 03:00 UTC: volledige herbouw zodat de Alpine-basis
+    # en alle apk-pakketten automatisch de nieuwste securityfixes krijgen.
+    - cron: '0 3 * * 1'
+  workflow_dispatch:   # handmatig kunnen starten
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' # Only push on merge to main
+    # Pushen bij een push naar main, bij de wekelijkse schedule en bij een
+    # handmatige run. Bij pull requests alleen bouwen (geen push).
+    if: github.event_name != 'pull_request'
     permissions:
       contents: read
       packages: write
@@ -31,6 +38,9 @@ jobs:
       with:
         context: .
         push: true
+        # Bij de wekelijkse schedule volledig schoon bouwen (geen cache),
+        # zodat ook de nieuwste pakketten binnenkomen.
+        no-cache: ${{ github.event_name == 'schedule' }}
         tags: |
           ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}:latest
           ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}:${{ github.sha }}
